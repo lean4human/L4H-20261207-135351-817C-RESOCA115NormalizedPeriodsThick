@@ -9,5 +9,34 @@
   "harness_revision": "66556b0dfdcccd410e160362aab8b2c16217be07",
   "repository": "lean4human/L4H-20261207-135351-817C-RESOCA115NormalizedPeriodsThick",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Put H = {k ≥ 1 : 3k is a period}. If H omits a positive integer, is H thick? Equivalently, for every positive length L, does H contain an interval of L consecutive positive integers?",
+          "title": "Formenti–Kamilya Question 3 on long intervals in the normalized periods of reversible elementary second order cellular automaton 115",
+          "value": "Determine whether runs of consecutive normalized periods have unbounded length."
+        },
+        "zh": {
+          "statement": "令 H = {k ≥ 1 : 3k 是一个周期}。在 H 漏掉某个正整数的情形下，H 是否为厚集，即对每个正整数 L，H 都包含一个由 L 个连续正整数组成的区间？",
+          "title": "Formenti–Kamilya 问题 3：可逆初等二阶元胞自动机 115的归一化周期是否包含任意长区间？",
+          "value": "判定由连续归一化周期组成的区间长度是否无上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Enrico Formenti",
+          "Supreeti Kamilya"
+        ],
+        "locator": "§3, p. 98, Question 3, thick clause, after the definition of H and Question 1*.",
+        "path": "README.md",
+        "prior_credit": "Question 3 follows the authors’ question whether H contains every positive integer. In the negative case they ask both about bounded gaps and about arbitrarily long intervals. This entry treats arbitrarily long intervals.",
+        "revision": "145df736c3981989d1e538a9e93791230bf5dff7",
+        "sha256": "0a806fdbd7687b39344e9b0c55ff2bdd59d4b2016f2c8359ba3412e78c968fb3"
+      },
+      "state": "preparing",
+      "target_digest": "551feeda0a7a303f56e4f0a4ce140973e1c32019d53295a4d9ade0689ae69421"
+    }
+  }
 }
