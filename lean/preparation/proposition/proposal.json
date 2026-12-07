@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with two Boolean layers on the integer line, each zero off a finite set. The new past layer is the current layer. At each site the new current bit is the old past bit XOR the rule-115 output on its current three-cell neighborhood (Table 1). A period is a least positive return time of the entire pair for at least one such initial configuration.",
+      "id": "finite-period",
+      "lean_fragment": "let C := (ℤ → Bool) × (ℤ → Bool)\nlet step : C → C := fun s =>\n  (s.2, fun i => Bool.xor (s.1 i) (!(s.2 i) || (s.2 (i - 1) && !(s.2 (i + 1)))))\nlet period : ℕ → Prop := fun p =>\n  0 < p ∧ ∃ s : C, Set.Finite {i : ℤ | s.1 i = true ∨ s.2 i = true} ∧\n    step^[p] s = s ∧ ∀ j : ℕ, 0 < j → j < p → step^[j] s ≠ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put H = {k ≥ 1 : 3k is a period}. If H omits a positive integer, is H thick? Equivalently, for every positive length L, does H contain an interval of L consecutive positive integers?",
+      "id": "question",
+      "lean_fragment": "let H : ℕ → Prop := fun k => period (3 * k)\n(∃ k : ℕ, 0 < k ∧ ¬ H k) →\n∀ L : ℕ, 0 < L → ∃ n : ℕ, 0 < n ∧ ∀ j : ℕ, j < L → H (n + j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-145df736c3981989d1e538a9e93791230bf5dff7",
+  "reading": {
+    "en": {
+      "contribution": "Put H = {k ≥ 1 : 3k is a period}. If H omits a positive integer, is H thick? Equivalently, for every positive length L, does H contain an interval of L consecutive positive integers?",
+      "credit": "Question 3 follows the authors’ question whether H contains every positive integer. In the negative case they ask both about bounded gaps and about arbitrarily long intervals. This entry treats arbitrarily long intervals.",
+      "motivation": "Determine whether runs of consecutive normalized periods have unbounded length.",
+      "statement": "Put H = {k ≥ 1 : 3k is a period}. If H omits a positive integer, is H thick? Equivalently, for every positive length L, does H contain an interval of L consecutive positive integers?",
+      "title": "Formenti–Kamilya Question 3 on long intervals in the normalized periods of reversible elementary second order cellular automaton 115"
+    },
+    "zh": {
+      "contribution": "令 H = {k ≥ 1 : 3k 是一个周期}。在 H 漏掉某个正整数的情形下，H 是否为厚集，即对每个正整数 L，H 都包含一个由 L 个连续正整数组成的区间？",
+      "credit": "作者在 H 未取遍正整数的情形下分别询问间隙有界与包含任意长区间。本条对应问题 3 的厚集分支。",
+      "motivation": "判定由连续归一化周期组成的区间长度是否无上界。",
+      "statement": "令 H = {k ≥ 1 : 3k 是一个周期}。在 H 漏掉某个正整数的情形下，H 是否为厚集，即对每个正整数 L，H 都包含一个由 L 个连续正整数组成的区间？",
+      "title": "Formenti–Kamilya 问题 3：可逆初等二阶元胞自动机 115的归一化周期是否包含任意长区间？"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-135351-817C-RESOCA115NormalizedPeriodsThick",
+  "review_scope": {
+    "boundary_cases": "The quantified offset j<L covers exactly L entries. The start n can depend on L, length one is allowed, and the excluded index zero cannot certify the missing positive member.",
+    "correspondence": {
+      "conclusion": "Conditional on a missing positive normalized period, each positive length L has some positive starting point n such that every one of n,...,n+L−1 lies in H.",
+      "correspondence": "The period predicate requires a positive return of both layers of one initial pair, with every strictly smaller positive return ruled out. Different period values may be realized by different configurations. Conditional on a missing positive normalized period, each positive length L has some positive starting point n such that every one of n,...,n+L−1 lies in H.",
+      "definitions": "The pair of functions on ℤ stores past and current bits. Taking XOR with the old past bit implements (1), and ¬center ∨ (left ∧ ¬right) has outputs 0,1,1,1,0,0,1,1 on neighborhoods 111 through 000 as in Table 1.",
+      "hypotheses": "Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support.",
+      "reviewer": "site-review-K_2SdGYffj8tqWmJONaF7-13lXeCAjQFRYhsGH3BgUI",
+      "scope": "Question 3 follows the authors’ question whether H contains every positive integer. In the negative case they ask both about bounded gaps and about arbitrarily long intervals. This entry treats arbitrarily long intervals.",
+      "source_statement": "The operative sentence is taken from the specified clause of §3 on page 98; its model terms refer to equation (1), Table 1 and the definition of a period at the start of §3."
+    },
+    "dependencies": "The frozen target uses Mathlib function iteration, Boolean XOR, finite sets of lattice sites and natural-number arithmetic. No theorem establishing a period or a conjecture appears as a premise.",
+    "domains": "The lattice coordinate is an integer, cell values are Boolean, and periods are positive naturals realized by a pair with finite initial support. Conditional on a missing positive normalized period, each positive length L has some positive starting point n such that every one of n,...,n+L−1 lies in H.",
+    "nonvacuity": "The paper exhibits period 3, hence the singleton interval starting at 1 already witnesses length one. The source explicitly asks about all lengths, with a potentially different interval for each length.",
+    "preparer": "site-publication-145df736c3981989d1e538a9e93791230bf5dff7",
+    "reviewer": "site-review-K_2SdGYffj8tqWmJONaF7-13lXeCAjQFRYhsGH3BgUI",
+    "source_sha256": "0a806fdbd7687b39344e9b0c55ff2bdd59d4b2016f2c8359ba3412e78c968fb3",
+    "target_digest": "551feeda0a7a303f56e4f0a4ce140973e1c32019d53295a4d9ade0689ae69421"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Enrico Formenti",
+      "Supreeti Kamilya"
+    ],
+    "locator": "§3, p. 98, Question 3, thick clause, after the definition of H and Question 1*.",
+    "path": "README.md",
+    "prior_credit": "Question 3 follows the authors’ question whether H contains every positive integer. In the negative case they ask both about bounded gaps and about arbitrarily long intervals. This entry treats arbitrarily long intervals.",
+    "revision": "145df736c3981989d1e538a9e93791230bf5dff7",
+    "sha256": "0a806fdbd7687b39344e9b0c55ff2bdd59d4b2016f2c8359ba3412e78c968fb3"
+  },
+  "source_digest": "0a806fdbd7687b39344e9b0c55ff2bdd59d4b2016f2c8359ba3412e78c968fb3",
+  "sources": {
+    "README.md": {
+      "sha256": "0a806fdbd7687b39344e9b0c55ff2bdd59d4b2016f2c8359ba3412e78c968fb3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet C := (ℤ → Bool) × (ℤ → Bool)\nlet step : C → C := fun s =>\n  (s.2, fun i => Bool.xor (s.1 i) (!(s.2 i) || (s.2 (i - 1) && !(s.2 (i + 1)))))\nlet period : ℕ → Prop := fun p =>\n  0 < p ∧ ∃ s : C, Set.Finite {i : ℤ | s.1 i = true ∨ s.2 i = true} ∧\n    step^[p] s = s ∧ ∀ j : ℕ, 0 < j → j < p → step^[j] s ≠ s\nlet H : ℕ → Prop := fun k => period (3 * k)\n(∃ k : ℕ, 0 < k ∧ ¬ H k) →\n∀ L : ℕ, 0 < L → ∃ n : ℕ, 0 < n ∧ ∀ j : ℕ, j < L → H (n + j)\n)\n",
+    "state": "preparing",
+    "target_digest": "551feeda0a7a303f56e4f0a4ce140973e1c32019d53295a4d9ade0689ae69421"
+  },
+  "target_id": "proposition"
+}
