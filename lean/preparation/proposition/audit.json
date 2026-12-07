@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded, both full layers must return, and finitely supported initial states can develop a nonzero background during the cycle.",
+      "clause": "finite-period",
+      "conclusion": "The period predicate requires a positive return of both layers of one initial pair, with every strictly smaller positive return ruled out. Different period values may be realized by different configurations.",
+      "definitions": "The pair of functions on ℤ stores past and current bits. Taking XOR with the old past bit implements (1), and ¬center ∨ (left ∧ ¬right) has outputs 0,1,1,1,0,0,1,1 on neighborhoods 111 through 000 as in Table 1.",
+      "dependencies": "The frozen target uses Mathlib function iteration, Boolean XOR, finite sets of lattice sites and natural-number arithmetic. No theorem establishing a period or a conjecture appears as a premise.",
+      "hypotheses": "Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support.",
+      "nonvacuity": "The all-zero pair is an allowed initial condition. Under Table 1 its uniform layers traverse the background cycle of length three, which gives period three.",
+      "quantifiers": "A natural p is a period if it is positive and there exists one finite initial configuration which returns after p steps and after no smaller positive number of steps.",
+      "scope_and_credit": "Formenti and Kamilya give the common automaton in equation (1) and Table 1 and define the finite-configuration period spectrum in section 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified offset j<L covers exactly L entries. The start n can depend on L, length one is allowed, and the excluded index zero cannot certify the missing positive member.",
+      "clause": "question",
+      "conclusion": "Determine whether runs of consecutive normalized periods have unbounded length.",
+      "definitions": "The pair of functions on ℤ stores past and current bits. Taking XOR with the old past bit implements (1), and ¬center ∨ (left ∧ ¬right) has outputs 0,1,1,1,0,0,1,1 on neighborhoods 111 through 000 as in Table 1.",
+      "dependencies": "The frozen target uses Mathlib function iteration, Boolean XOR, finite sets of lattice sites and natural-number arithmetic. No theorem establishing a period or a conjecture appears as a premise.",
+      "hypotheses": "Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support.",
+      "nonvacuity": "The paper exhibits period 3, hence the singleton interval starting at 1 already witnesses length one. The source explicitly asks about all lengths, with a potentially different interval for each length.",
+      "quantifiers": "Conditional on a missing positive normalized period, each positive length L has some positive starting point n such that every one of n,...,n+L−1 lies in H.",
+      "scope_and_credit": "Question 3 follows the authors’ question whether H contains every positive integer. In the negative case they ask both about bounded gaps and about arbitrarily long intervals. This entry treats arbitrarily long intervals.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e905de59a4fc7764533adaf61d903aa28c46c8b520d25c8f2b53bb74b3ccb677",
+  "repository": "lean4human/L4H-20261207-135351-817C-RESOCA115NormalizedPeriodsThick",
+  "reviewer_operation": "site-review-K_2SdGYffj8tqWmJONaF7-13lXeCAjQFRYhsGH3BgUI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The operative sentence is taken from the specified clause of §3 on page 98; its model terms refer to equation (1), Table 1 and the definition of a period at the start of §3. Both initial layers are finite: a lattice site belongs to the support exactly when its past or its current bit is true. The union being finite is equivalent to finiteness of each layer; later layers need not have finite support. The period predicate requires a positive return of both layers of one initial pair, with every strictly smaller positive return ruled out. Different period values may be realized by different configurations. Conditional on a missing positive normalized period, each positive length L has some positive starting point n such that every one of n,...,n+L−1 lies in H. The quantified offset j<L covers exactly L entries. The start n can depend on L, length one is allowed, and the excluded index zero cannot certify the missing positive member.",
+  "source_digest": "0a806fdbd7687b39344e9b0c55ff2bdd59d4b2016f2c8359ba3412e78c968fb3",
+  "target_id": "proposition"
+}
